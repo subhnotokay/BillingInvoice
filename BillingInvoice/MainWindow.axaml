@@ -1,0 +1,116 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BillingInvoice.MainWindow"
+        Title="Billing Invoice" Width="920" Height="720"
+        WindowStartupLocation="CenterScreen">
+    <!-- Paste all the <Grid>, <TabControl>, etc. here -->
+      <Grid Margin="40">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            <TextBlock Text="Billing Invoice" Classes="title"/>
+            <TextBlock Text="Fill in the customer details and the quantity for each product." Foreground="#8CAF9B" Margin="0,5,0,20"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Classes="card">
+            <Grid RowDefinitions="*,Auto">
+                <TabControl Background="Transparent">
+                    <!-- TAB 1: Customer Info -->
+                    <TabItem Header="Customer Information">
+                        <Grid ColumnDefinitions="1*, 1*" Margin="0,20,0,0">
+                            <StackPanel Margin="0,0,20,0">
+                                <TextBlock Text="Customer Name" Classes="label"/>
+                                <TextBox x:Name="TxtName"/>
+
+                                <TextBlock Text="Customer ID" Classes="label"/>
+                                <TextBox x:Name="TxtId"/>
+
+                                <TextBlock Text="Customer Phone Number" Classes="label"/>
+                                <TextBox x:Name="TxtPhone"/>
+                            </StackPanel>
+
+                            <!-- Payment Mode -->
+                            <Border Grid.Column="1" Classes="card" Background="#1A2E22">
+                                <StackPanel>
+                                    <TextBlock Text="Payment Mode" Foreground="#6EEB96" FontWeight="SemiBold" Margin="0,0,0,15"/>
+                                    <RadioButton x:Name="RbCash" Content="Cash" GroupName="Payment" Foreground="#E1F5EB"/>
+                                    <RadioButton x:Name="RbCard" Content="Card" GroupName="Payment" Foreground="#E1F5EB" Margin="0,10,0,0"/>
+                                    <RadioButton x:Name="RbUpi" Content="UPI" GroupName="Payment" Foreground="#E1F5EB" Margin="0,10,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </TabItem>
+
+                    <!-- TAB 2: Product Details -->
+                    <TabItem Header="Product Details">
+                        <StackPanel Margin="0,20,0,0" Spacing="15">
+                            <Border Classes="card" Background="#1A2E22" Padding="15">
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <StackPanel>
+                                        <TextBlock Text="Product A" FontWeight="Bold" FontSize="16" Foreground="#E1F5EB"/>
+                                        <TextBlock Text="₹1,000" Foreground="#8CAF9B"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="Qty:" VerticalAlignment="Center" Margin="0,0,10,0" Foreground="#E1F5EB"/>
+                                        <TextBox x:Name="TxtQtyA" Width="80" TextAlignment="Center" Text="0"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                            
+                            <Border Classes="card" Background="#1A2E22" Padding="15">
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <StackPanel>
+                                        <TextBlock Text="Product B" FontWeight="Bold" FontSize="16" Foreground="#E1F5EB"/>
+                                        <TextBlock Text="₹2,500" Foreground="#8CAF9B"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="Qty:" VerticalAlignment="Center" Margin="0,0,10,0" Foreground="#E1F5EB"/>
+                                        <TextBox x:Name="TxtQtyB" Width="80" TextAlignment="Center" Text="0"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                            
+                            <Border Classes="card" Background="#1A2E22" Padding="15">
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <StackPanel>
+                                        <TextBlock Text="Product C" FontWeight="Bold" FontSize="16" Foreground="#E1F5EB"/>
+                                        <TextBlock Text="₹1,500" Foreground="#8CAF9B"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="Qty:" VerticalAlignment="Center" Margin="0,0,10,0" Foreground="#E1F5EB"/>
+                                        <TextBox x:Name="TxtQtyC" Width="80" TextAlignment="Center" Text="0"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                            
+                            <Border Classes="card" Background="#1A2E22" Padding="15">
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <StackPanel>
+                                        <TextBlock Text="Product D" FontWeight="Bold" FontSize="16" Foreground="#E1F5EB"/>
+                                        <TextBlock Text="₹1,800" Foreground="#8CAF9B"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="Qty:" VerticalAlignment="Center" Margin="0,0,10,0" Foreground="#E1F5EB"/>
+                                        <TextBox x:Name="TxtQtyD" Width="80" TextAlignment="Center" Text="0"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+                    </TabItem>
+                </TabControl>
+
+                <Grid Grid.Row="1" ColumnDefinitions="*, Auto" Margin="0,20,0,0">
+                    <TextBlock x:Name="TxtError" Foreground="#FF6B6B" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                    
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="15">
+                        <Button Content="Reset" Classes="ghost" Click="OnResetClick"/>
+                        <Button Content="Next → Generate Invoice" Classes="primary" Click="OnNextClick"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

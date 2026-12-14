@@ -1,0 +1,55 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BillingInvoice.InvoiceWindow"
+        Title="Invoice Summary" Width="920" Height="720"
+        WindowStartupLocation="CenterScreen">
+    
+    <Grid Margin="40" RowDefinitions="Auto, *, Auto">
+        <StackPanel>
+            <TextBlock Text="Invoice Summary" Classes="title"/>
+            <TextBlock Text="Here is the bill generated for the customer." Foreground="#8CAF9B" Margin="0,5,0,20"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1" RowDefinitions="Auto, *" ColumnDefinitions="1*, 1*">
+            <Border Classes="card" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="Customer Details" FontSize="18" FontWeight="Bold" Foreground="#6EEB96" Margin="0,0,0,15"/>
+                    <TextBlock x:Name="TxtCustName" Foreground="#E1F5EB" Margin="0,5"/>
+                    <TextBlock x:Name="TxtCustId" Foreground="#E1F5EB" Margin="0,5"/>
+                    <TextBlock x:Name="TxtCustPhone" Foreground="#E1F5EB" Margin="0,5"/>
+                    <TextBlock x:Name="TxtCustMode" Foreground="#E1F5EB" Margin="0,5"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Classes="card" Margin="10,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="Product Totals" FontSize="18" FontWeight="Bold" Foreground="#6EEB96" Margin="0,0,0,15"/>
+                    <TextBlock x:Name="TxtTotA" Foreground="#E1F5EB" Margin="0,5"/>
+                    <TextBlock x:Name="TxtTotB" Foreground="#E1F5EB" Margin="0,5"/>
+                    <TextBlock x:Name="TxtTotC" Foreground="#E1F5EB" Margin="0,5"/>
+                    <TextBlock x:Name="TxtTotD" Foreground="#E1F5EB" Margin="0,5"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="2" Classes="card" Margin="0,20,0,0">
+            <Grid ColumnDefinitions="*, Auto">
+                <StackPanel>
+                    <TextBlock Text="Bill Summary" FontSize="18" FontWeight="Bold" Foreground="#6EEB96" Margin="0,0,0,15"/>
+                    <TextBlock x:Name="TxtTotal" Foreground="#E1F5EB" Margin="0,5"/>
+                    <TextBlock x:Name="TxtDiscountPct" Foreground="#E1F5EB" Margin="0,5"/>
+                    <TextBlock x:Name="TxtDiscountAmt" Foreground="#E1F5EB" Margin="0,5"/>
+                </StackPanel>
+
+                <Border Grid.Column="1" Background="#1A2E22" CornerRadius="12" Padding="30,20" VerticalAlignment="Center">
+                    <StackPanel>
+                        <TextBlock Text="FINAL PRICE" Foreground="#8CAF9B" FontWeight="Bold" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="TxtFinalPrice" Foreground="#4ED278" FontSize="32" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Button Grid.Row="3" Content="← Back" Classes="ghost" HorizontalAlignment="Right" Margin="0,20,0,0" Click="OnBackClick"/>
+    </Grid>
+</Window>

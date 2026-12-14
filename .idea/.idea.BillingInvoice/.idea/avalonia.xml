@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AvaloniaProject">
+    <option name="projectPerEditor">
+      <map>
+        <entry key="BillingInvoice/App.axaml" value="BillingInvoice/BillingInvoice.csproj" />
+        <entry key="BillingInvoice/InvoiceWindow.axaml" value="BillingInvoice/BillingInvoice.csproj" />
+        <entry key="BillingInvoice/MainWindow.axaml" value="BillingInvoice/BillingInvoice.csproj" />
+      </map>
+    </option>
+  </component>
+</project>

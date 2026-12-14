@@ -1,0 +1,73 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BillingInvoice.App"
+             RequestedThemeVariant="Dark">
+             
+    <Application.Styles>
+        <FluentTheme />
+        
+        <!-- Global Colors -->
+        <Style Selector="Window">
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                        <GradientStop Color="#0C1810" Offset="0"/>
+                        <GradientStop Color="#183020" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="FontFamily" Value="Segoe UI, Inter, sans-serif"/>
+        </Style>
+
+        <!-- Cards / Panels -->
+        <Style Selector="Border.card">
+            <Setter Property="Background" Value="#14241A"/>
+            <Setter Property="BorderBrush" Value="#2C4E38"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="15"/>
+            <Setter Property="Padding" Value="20"/>
+        </Style>
+
+        <!-- Text Inputs -->
+        <Style Selector="TextBox">
+            <Setter Property="Background" Value="#0C1810"/>
+            <Setter Property="Foreground" Value="#E1F5EB"/>
+            <Setter Property="BorderBrush" Value="#2C4E38"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="10,8"/>
+        </Style>
+
+        <!-- Primary Button -->
+        <Style Selector="Button.primary">
+            <Setter Property="Background" Value="#4ED278"/>
+            <Setter Property="Foreground" Value="#0C1810"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="20,12"/>
+        </Style>
+        <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#6EEB96"/>
+            <Setter Property="Foreground" Value="#0C1810"/>
+        </Style>
+
+        <!-- Ghost / Back Button -->
+        <Style Selector="Button.ghost">
+            <Setter Property="Background" Value="#233C2D"/>
+            <Setter Property="Foreground" Value="#4ED278"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="20,12"/>
+        </Style>
+
+        <!-- Text Styles -->
+        <Style Selector="TextBlock.title">
+            <Setter Property="FontSize" Value="28"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#6EEB96"/>
+        </Style>
+        <Style Selector="TextBlock.label">
+            <Setter Property="Foreground" Value="#8CAF9B"/>
+            <Setter Property="Margin" Value="0,10,0,4"/>
+        </Style>
+    </Application.Styles>
+</Application>
